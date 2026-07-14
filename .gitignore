@@ -1,0 +1,39 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Vector stores / indexes (built locally by the notebooks)
+chroma/
+docs/chroma/
+persist/
+*.faiss
+*.index
+index.pkl
+
+# Local data
+papers/
+data/
+*.csv
+
+# W&B run artifacts
+wandb/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Note: rag-pipeline/spm.model (SentencePiece model) is intentionally tracked;
+# do NOT add a *.model ignore rule.
