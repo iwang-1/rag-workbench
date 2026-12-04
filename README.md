@@ -89,4 +89,4 @@ Install `requirements-notebooks.txt`, copy `.env.example` to `.env` and add your
 
 ## Attribution and disclaimer
 
-Maintained by Ivan Wang. `generative-models/gan_intro.ipynb` is adapted from Jeff Heaton's public T81-558 deep-learning notebook, as credited inside the notebook. Several of the remaining notebooks follow widely taught LangChain, Streamlit/Gradio, and PyTorch tutorial patterns; the implementations here are mine. Shared for portfolio purposes — all rights reserved.
+Maintained by Ivan Wang. `generative-models/gan_intro.ipynb` is adapted from Jeff Heaton's public deep-learning notebook, as credited inside the notebook. Several of the remaining notebooks follow widely taught LangChain, Streamlit/Gradio, and PyTorch tutorial patterns; the implementations here are mine. Shared for portfolio purposes — all rights reserved.
