@@ -13,7 +13,7 @@ A small retrieval-augmented-generation toolkit plus the notebooks it grew out of
 | Top-k similarity | 0.833 | 0.952 | 7.1% |
 | MMR, lambda = 0.5 | 0.750 | 0.929 | 0.0% |
 
-MMR removes the duplicate results, but at k = 3 it did not improve coverage here: on this set it cost one relevant hit in a few multi-fact questions, because the pick it gives up is sometimes the second relevant fact. At k = 2 it covers more (0.750 vs 0.726). The embedder is a lexical hashing baseline, not a neural model, and the set is small enough to act as a regression test, not a benchmark. Pass any object with `embed(texts) -> unit vectors` to `VectorIndex` to evaluate a real embedding model on the same set.
+MMR removes the duplicate results, but at k = 3 it did not improve coverage here. Of the five questions where the strategies differ, MMR gained coverage on one (it swapped a repeated passage for the missing vector-store fact) and lost it on two: once the first pick is made, the diversity penalty favors weakly related passages over a relevant one that is only slightly lower in the lexical baseline's weak scores. It also dropped the duplicate on two more questions without changing coverage. At k = 2 it covers more overall (0.750 vs 0.726). The embedder is a lexical hashing baseline, not a neural model, and the set is small enough to act as a regression test, not a benchmark. Pass any object with `embed(texts) -> unit vectors` to `VectorIndex` to evaluate a real embedding model on the same set.
 
 ## Use it
 
