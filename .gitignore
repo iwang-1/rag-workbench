@@ -24,7 +24,8 @@ index.pkl
 
 # Local data
 papers/
-data/
+data/*
+!data/eval.json
 *.csv
 
 # W&B run artifacts

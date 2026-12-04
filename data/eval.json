@@ -1,0 +1,227 @@
+{
+ "passages": [
+  {
+   "id": "split-1",
+   "text": "Chunk size is the main splitting decision. Chunks that are too large dilute the signal a retriever scores on, while chunks that are too small strip away the context a model needs to answer."
+  },
+  {
+   "id": "split-2",
+   "text": "Overlap between neighboring chunks keeps a sentence that straddles a boundary retrievable from either side, at the cost of storing some text twice."
+  },
+  {
+   "id": "split-2b",
+   "text": "Neighboring chunks usually share some overlapping text so that a sentence cut at a boundary can still be retrieved from either chunk, which duplicates some stored text."
+  },
+  {
+   "id": "emb-1",
+   "text": "An embedding model maps text to a dense vector so that texts with similar meaning land close together, and closeness is usually measured with cosine similarity."
+  },
+  {
+   "id": "emb-2",
+   "text": "Tokenizers differ in how they break words into pieces: BERT uses WordPiece, GPT-2 uses byte-pair encoding, and SentencePiece learns its vocabulary directly from raw text."
+  },
+  {
+   "id": "store-1",
+   "text": "FAISS is a library for fast approximate nearest neighbor search over dense vectors and it runs in memory, so it needs separate handling for document metadata."
+  },
+  {
+   "id": "store-2",
+   "text": "Chroma is an embedding database that stores documents, vectors and metadata together and supports filtering results by metadata fields."
+  },
+  {
+   "id": "store-2b",
+   "text": "A vector database such as Chroma keeps documents and their metadata alongside the embeddings, so queries can filter by metadata before ranking."
+  },
+  {
+   "id": "ret-1",
+   "text": "Max marginal relevance reranks retrieved chunks by trading relevance to the query against similarity to chunks already selected, which reduces redundant results."
+  },
+  {
+   "id": "ret-1b",
+   "text": "To avoid returning several nearly identical chunks, max marginal relevance penalizes candidates that resemble ones already picked."
+  },
+  {
+   "id": "ret-2",
+   "text": "Self-query retrieval asks a language model to turn a question into a semantic query plus a metadata filter, such as restricting results to a single lecture."
+  },
+  {
+   "id": "ret-3",
+   "text": "Contextual compression passes each retrieved chunk through a model that keeps only the sentences relevant to the question before the answer is generated."
+  },
+  {
+   "id": "qa-1",
+   "text": "A stuff chain places all retrieved chunks into one prompt, which is simple but fails once the chunks no longer fit in the context window."
+  },
+  {
+   "id": "qa-2",
+   "text": "Map-reduce and refine chains handle more text than fits in one prompt by summarizing or updating an answer chunk by chunk, at the price of more model calls."
+  },
+  {
+   "id": "qa-3",
+   "text": "A conversational retrieval chain adds chat memory so a follow-up question such as 'what about its cost' is rewritten into a standalone question before retrieval."
+  },
+  {
+   "id": "eval-1",
+   "text": "Retrieval quality is measured separately from answer quality, using recall at k and mean reciprocal rank against passages labeled as relevant."
+  },
+  {
+   "id": "eval-2",
+   "text": "Answer faithfulness checks whether every claim in a generated answer is supported by the retrieved passages instead of the model's memory."
+  },
+  {
+   "id": "deploy-1",
+   "text": "Streamlit turns a Python script into a web app, rerunning the script from the top on every interaction and keeping state in a session object."
+  },
+  {
+   "id": "deploy-2",
+   "text": "Gradio wraps a function in a web interface with typed input and output components and can share it through a temporary public link."
+  },
+  {
+   "id": "gen-1",
+   "text": "A variational autoencoder learns a smooth latent space by adding a KL divergence penalty to the reconstruction loss, which lets it generate new samples."
+  }
+ ],
+ "queries": [
+  {
+   "q": "what does overlap between chunks do",
+   "facets": [
+    [
+     "split-2",
+     "split-2b"
+    ]
+   ]
+  },
+  {
+   "q": "how are chunks of the right size chosen",
+   "facets": [
+    [
+     "split-1"
+    ]
+   ]
+  },
+  {
+   "q": "how do embeddings measure similarity between texts",
+   "facets": [
+    [
+     "emb-1"
+    ]
+   ]
+  },
+  {
+   "q": "how do BERT and GPT-2 tokenizers differ",
+   "facets": [
+    [
+     "emb-2"
+    ]
+   ]
+  },
+  {
+   "q": "which store runs in memory and needs separate metadata handling",
+   "facets": [
+    [
+     "store-1"
+    ]
+   ]
+  },
+  {
+   "q": "which database filters results by metadata",
+   "facets": [
+    [
+     "store-2",
+     "store-2b"
+    ]
+   ]
+  },
+  {
+   "q": "how do I avoid redundant retrieved chunks",
+   "facets": [
+    [
+     "ret-1",
+     "ret-1b"
+    ]
+   ]
+  },
+  {
+   "q": "how can a model produce a metadata filter from a question",
+   "facets": [
+    [
+     "ret-2"
+    ]
+   ]
+  },
+  {
+   "q": "what happens when retrieved chunks do not fit in the prompt",
+   "facets": [
+    [
+     "qa-1"
+    ],
+    [
+     "qa-2"
+    ]
+   ]
+  },
+  {
+   "q": "how are follow up questions handled with chat memory",
+   "facets": [
+    [
+     "qa-3"
+    ]
+   ]
+  },
+  {
+   "q": "how do I measure retrieval quality and whether answers are faithful",
+   "facets": [
+    [
+     "eval-1"
+    ],
+    [
+     "eval-2"
+    ]
+   ]
+  },
+  {
+   "q": "which tools turn a python function into a web app",
+   "facets": [
+    [
+     "deploy-1"
+    ],
+    [
+     "deploy-2"
+    ]
+   ]
+  },
+  {
+   "q": "how to choose chunk size and overlap and avoid redundant results",
+   "facets": [
+    [
+     "split-1"
+    ],
+    [
+     "split-2",
+     "split-2b"
+    ],
+    [
+     "ret-1",
+     "ret-1b"
+    ]
+   ]
+  },
+  {
+   "q": "compare vector stores and ways to rerank or compress retrieved chunks",
+   "facets": [
+    [
+     "store-1",
+     "store-2",
+     "store-2b"
+    ],
+    [
+     "ret-1",
+     "ret-1b"
+    ],
+    [
+     "ret-3"
+    ]
+   ]
+  }
+ ]
+}
