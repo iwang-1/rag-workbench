@@ -78,7 +78,7 @@ Install `requirements-notebooks.txt`, copy `.env.example` to `.env` and add your
 - `gradio_intro.ipynb` — Gradio hello-world interface
 
 **notebooks/generative-models/**
-- `gan_intro.ipynb` — intro to GANs / NVIDIA StyleGAN2-ADA and StyleGAN3, generating faces from pretrained checkpoints (adapted from Jeff Heaton's public T81-558 notebook; designed for Google Colab with GPU)
+- `gan_intro.ipynb` — intro to GANs / NVIDIA StyleGAN2-ADA and StyleGAN3, generating faces from pretrained checkpoints (adapted from Jeff Heaton's public notebook; designed for Google Colab with GPU)
 - `vae.ipynb` — Variational Autoencoder in PyTorch (MNIST-style)
 
 **notebooks/nlp-tasks/**
