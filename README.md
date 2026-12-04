@@ -1,33 +1,64 @@
-# Generative AI & LLM Experiments
+# RAG Workbench
 
-A collection of hands-on generative-AI notebooks: building a retrieval-augmented generation (RAG) pipeline piece by piece with LangChain, deploying LLM apps with Streamlit/Gradio, and exploring generative model architectures (GANs, VAEs) in PyTorch.
+[![CI](https://github.com/iwang-1/rag-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/rag-workbench/actions/workflows/ci.yml)
 
-## About
+A small retrieval-augmented-generation toolkit plus the notebooks it grew out of. The package (`rag_workbench/`) has the retrieval half of RAG written out in plain NumPy: a recursive text splitter with overlap, a cosine-similarity index with max-marginal-relevance (MMR) search, and an evaluation harness for comparing retrieval strategies. It needs no API key and no network, so the tests run in a fraction of a second. The notebooks (`notebooks/`) walk the same pipeline stage by stage with LangChain, OpenAI, Chroma and FAISS, and add Streamlit/Gradio apps and GAN/VAE experiments.
 
-These are small, focused experiments I built while working through an applied generative-AI curriculum — each notebook isolates one idea (a tokenizer comparison, a vector store, a retrieval strategy, a model architecture, a deployment pattern) so the pieces are easy to revisit and reuse. They are learning projects, not polished products, kept here as a faithful record of the work, lightly reorganized and documented.
+## What the harness shows
 
-## Tech stack
+`python -m rag_workbench` scores plain top-k similarity search against MMR on a hand-written set of 20 passages and 14 questions. Some questions need one fact and some need several (for example, chunking advice plus redundancy handling), and some facts appear in two near-duplicate passages, as overlapping chunks do in practice. Each question is scored on how many of its needed facts the top 3 results cover, on the reciprocal rank of the first relevant passage, and on how many results merely repeat an already-covered fact.
 
-- **Python**, Jupyter notebooks
-- **LangChain** + **OpenAI API** (embeddings, chat/completion models)
-- **Vector stores:** Chroma, FAISS
-- **Tokenization:** Hugging Face tokenizers (BERT, GPT-2), NLTK, SentencePiece
-- **Models:** Hugging Face Transformers (BART, GPT-2, ResNet50 via torchvision), PyTorch (StyleGAN2-ADA, VAE)
-- **App frameworks:** Streamlit, Gradio
-- **Misc:** scikit-learn, plotly, Weights & Biases, PyMuPDF / PyPDF2, python-dotenv
+| Strategy (k = 3) | Fact coverage | MRR | Redundant results |
+|---|---:|---:|---:|
+| Top-k similarity | 0.833 | 0.952 | 7.1% |
+| MMR, lambda = 0.5 | 0.750 | 0.929 | 0.0% |
 
-## Repo map
+MMR removes the duplicate results, but at k = 3 it did not improve coverage here: on this set it cost one relevant hit in a few multi-fact questions, because the pick it gives up is sometimes the second relevant fact. At k = 2 it covers more (0.750 vs 0.726). The embedder is a lexical hashing baseline, not a neural model, and the set is small enough to act as a regression test, not a benchmark. Pass any object with `embed(texts) -> unit vectors` to `VectorIndex` to evaluate a real embedding model on the same set.
 
-| Folder | What's inside |
+## Use it
+
+```python
+from rag_workbench import VectorIndex, recursive_split
+
+index = VectorIndex()
+chunks = recursive_split(open("paper.txt").read(), chunk_size=500, overlap=50)
+index.add([(f"paper-{i}", c) for i, c in enumerate(chunks)])
+index.search("how is the loss defined", k=4)                   # [(id, cosine score), ...]
+index.mmr("how is the loss defined", k=4, lambda_mult=0.5)     # diverse top-k
+```
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest -q tests        # 41 tests, offline
+python -m rag_workbench --k 3    # the table above
+```
+
+## Tests
+
+- **Splitter:** chunks never exceed the size limit or come out empty, no text is lost without overlap, overlap repeats text across boundaries, paragraph breaks are preferred, an overlong word is hard-cut, bad parameters raise.
+- **Index:** embeddings are unit-norm and deterministic, related text outscores unrelated text, search ranks the relevant document first, MMR with lambda = 1 equals plain search, and MMR drops a near-duplicate when diversity is requested.
+- **Evaluation:** the metrics are checked on hand-computed rankings, and the bundled set must keep MMR's redundancy at or below plain search.
+- **Notebooks:** every notebook must be valid JSON whose code cells parse, which catches broken edits without needing API keys or GPUs.
+
+## Layout
+
+| Path | Description |
 |---|---|
-| [`rag-pipeline/`](rag-pipeline/) | End-to-end RAG, one stage at a time: tokenization/splitting → embeddings → vector stores (Chroma/FAISS) → retrieval strategies → QA and conversational chains, plus a Streamlit RAG chatbot |
-| [`streamlit-gradio-apps/`](streamlit-gradio-apps/) | Web-app framework experiments: a minimal Streamlit + OpenAI completion app, a Streamlit widgets/plotly/sklearn demo, and a Gradio hello-world |
-| [`generative-models/`](generative-models/) | Generative architecture experiments in PyTorch: StyleGAN2-ADA intro and a Variational Autoencoder |
-| [`nlp-tasks/`](nlp-tasks/) | Applied NLP/multimodal experiments: BART summarization over PDFs, OpenAI translation, ResNet50 classification + OpenAI captioning, and a GPT-2 hyperparameter sweep on Weights & Biases |
+| `rag_workbench/` | Splitter, hashing embedder, vector index with MMR, evaluation harness |
+| `data/eval.json` | The labeled passages and questions |
+| `tests/` | Offline tests |
+| `notebooks/rag-pipeline/` | The pipeline stage by stage with LangChain, plus a Streamlit RAG chatbot |
+| `notebooks/streamlit-gradio-apps/` | Minimal Streamlit and Gradio apps |
+| `notebooks/generative-models/` | StyleGAN2-ADA intro and a Variational Autoencoder in PyTorch |
+| `notebooks/nlp-tasks/` | BART summarization, OpenAI translation, ResNet50 captioning, GPT-2 sweep on Weights & Biases |
+
+## Running the notebooks
+
+Install `requirements-notebooks.txt`, copy `.env.example` to `.env` and add your own `OPENAI_API_KEY` (and `WANDB_API_KEY` for `llm_wandb`). Most notebooks call the paid OpenAI API. Run each from its own folder, since paths such as `spm.model` are relative. The Streamlit apps run with `streamlit run notebooks/streamlit-gradio-apps/streamlit_llm_web_app.py` and `streamlit run notebooks/rag-pipeline/chatbot.py` (the second expects a local `papers/` folder of PDFs next to it). `gan_intro.ipynb` is designed for Google Colab with a GPU. Notebook outputs are cleared, and the PDFs used by the RAG notebooks are not included.
 
 ## Notebook index
 
-**rag-pipeline/**
+**notebooks/rag-pipeline/**
 - `tokenizers.ipynb` — compares BERT, GPT-2, NLTK, and SentencePiece tokenizers; loads the bundled `spm.model`
 - `splitting.ipynb` — text splitters (CharacterTextSplitter, RecursiveCharacterTextSplitter)
 - `embeddings.ipynb` — OpenAI embeddings and cosine similarity between texts
@@ -41,46 +72,20 @@ These are small, focused experiments I built while working through an applied ge
 - `chat_with_your_data.ipynb` — ConversationalRetrievalChain with chat memory
 - `chatbot.py` — Streamlit RAG chatbot over a local `papers/` folder of PDFs (FAISS + ConversationalRetrievalChain + gpt-3.5-turbo)
 
-**streamlit-gradio-apps/**
+**notebooks/streamlit-gradio-apps/**
 - `streamlit_llm_web_app.ipynb` / `.py` — minimal Streamlit app that sends a prompt to an OpenAI completion model
 - `streamlit_functionalities.ipynb` / `.py` — tour of Streamlit widgets, plotly charts, and a small scikit-learn demo
 - `gradio_intro.ipynb` — Gradio hello-world interface
 
-**generative-models/**
+**notebooks/generative-models/**
 - `gan_intro.ipynb` — intro to GANs / NVIDIA StyleGAN2-ADA and StyleGAN3, generating faces from pretrained checkpoints (adapted from Jeff Heaton's public T81-558 notebook; designed for Google Colab with GPU)
 - `vae.ipynb` — Variational Autoencoder in PyTorch (MNIST-style)
 
-**nlp-tasks/**
+**notebooks/nlp-tasks/**
 - `summary_generator.ipynb` — BART summarization of PDF text (PyMuPDF/PyPDF2) with a Gradio UI
 - `translation.ipynb` — OpenAI-powered translation with a Gradio UI
 - `image_captioning_and_classification.ipynb` — ResNet50 image classification + OpenAI captioning with a Gradio UI
 - `llm_wandb.ipynb` — GPT-2 hyperparameter sweep logged to Weights & Biases
-
-## How to run
-
-1. Python 3.10+ recommended. Install the libraries used by the notebook you want to run, e.g.:
-   ```bash
-   pip install langchain langchain-community langchain-openai openai chromadb faiss-cpu \
-       sentencepiece transformers nltk torch torchvision streamlit streamlit-chat gradio \
-       scikit-learn plotly wandb pymupdf PyPDF2 python-dotenv jupyter
-   ```
-2. Set up your keys (most notebooks call the OpenAI API and incur small costs):
-   ```bash
-   cp .env.example .env   # then add your own OPENAI_API_KEY (and WANDB_API_KEY for llm_wandb)
-   ```
-3. Notebooks: `jupyter notebook`, then run from within the notebook's folder (relative paths, e.g. `tokenizers.ipynb` loading `spm.model`, assume this).
-4. Streamlit apps:
-   ```bash
-   streamlit run streamlit-gradio-apps/streamlit_llm_web_app.py
-   streamlit run rag-pipeline/chatbot.py   # expects a local papers/ folder of PDFs next to it
-   ```
-5. `generative-models/gan_intro.ipynb` is designed for Google Colab (GPU required).
-
-## Notes and caveats
-
-- Notebook outputs are cleared repo-wide (standard practice; keeps the repo small).
-- Most notebooks require an `OPENAI_API_KEY` and make paid API calls; never commit your `.env`.
-- Documents used by the RAG notebooks (e.g. the `papers/` PDFs) are not included — point them at your own files.
 
 ## Attribution and disclaimer
 
