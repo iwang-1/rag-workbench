@@ -59,34 +59,34 @@ Install `requirements-notebooks.txt`, copy `.env.example` to `.env` and add your
 ## Notebook index
 
 **notebooks/rag-pipeline/**
-- `tokenizers.ipynb` — compares BERT, GPT-2, NLTK, and SentencePiece tokenizers; loads the bundled `spm.model`
-- `splitting.ipynb` — text splitters (CharacterTextSplitter, RecursiveCharacterTextSplitter)
-- `embeddings.ipynb` — OpenAI embeddings and cosine similarity between texts
-- `simple_operations_after_splitting.ipynb` — chunk statistics and visualization after splitting
-- `vector_store.ipynb` — building a Chroma vector store
-- `faiss_retrieval.ipynb` — FAISS-based retrieval
-- `semantic_search.ipynb` — semantic search over documents
-- `max_marginal_relevance.ipynb` — max-marginal-relevance (MMR) retrieval for diverse results
-- `question_answer.ipynb` — RetrievalQA chains over retrieved chunks
-- `retrieval_using_llm.ipynb` — self-query and contextual-compression retrieval
-- `chat_with_your_data.ipynb` — ConversationalRetrievalChain with chat memory
-- `chatbot.py` — Streamlit RAG chatbot over a local `papers/` folder of PDFs (FAISS + ConversationalRetrievalChain + gpt-3.5-turbo)
+- `tokenizers.ipynb` - compares BERT, GPT-2, NLTK, and SentencePiece tokenizers; loads the bundled `spm.model`
+- `splitting.ipynb` - text splitters (CharacterTextSplitter, RecursiveCharacterTextSplitter)
+- `embeddings.ipynb` - OpenAI embeddings and cosine similarity between texts
+- `simple_operations_after_splitting.ipynb` - chunk statistics and visualization after splitting
+- `vector_store.ipynb` - building a Chroma vector store
+- `faiss_retrieval.ipynb` - FAISS-based retrieval
+- `semantic_search.ipynb` - semantic search over documents
+- `max_marginal_relevance.ipynb` - max-marginal-relevance (MMR) retrieval for diverse results
+- `question_answer.ipynb` - RetrievalQA chains over retrieved chunks
+- `retrieval_using_llm.ipynb` - self-query and contextual-compression retrieval
+- `chat_with_your_data.ipynb` - ConversationalRetrievalChain with chat memory
+- `chatbot.py` - Streamlit RAG chatbot over a local `papers/` folder of PDFs (FAISS + ConversationalRetrievalChain + gpt-3.5-turbo)
 
 **notebooks/streamlit-gradio-apps/**
-- `streamlit_llm_web_app.ipynb` / `.py` — minimal Streamlit app that sends a prompt to an OpenAI completion model
-- `streamlit_functionalities.ipynb` / `.py` — tour of Streamlit widgets, plotly charts, and a small scikit-learn demo
-- `gradio_intro.ipynb` — Gradio hello-world interface
+- `streamlit_llm_web_app.ipynb` / `.py` - minimal Streamlit app that sends a prompt to an OpenAI completion model
+- `streamlit_functionalities.ipynb` / `.py` - tour of Streamlit widgets, plotly charts, and a small scikit-learn demo
+- `gradio_intro.ipynb` - Gradio hello-world interface
 
 **notebooks/generative-models/**
-- `gan_intro.ipynb` — intro to GANs / NVIDIA StyleGAN2-ADA and StyleGAN3, generating faces from pretrained checkpoints (adapted from Jeff Heaton's public notebook; designed for Google Colab with GPU)
-- `vae.ipynb` — Variational Autoencoder in PyTorch (MNIST-style)
+- `gan_intro.ipynb` - intro to GANs / NVIDIA StyleGAN2-ADA and StyleGAN3, generating faces from pretrained checkpoints (adapted from Jeff Heaton's public notebook; designed for Google Colab with GPU)
+- `vae.ipynb` - Variational Autoencoder in PyTorch (MNIST-style)
 
 **notebooks/nlp-tasks/**
-- `summary_generator.ipynb` — BART summarization of PDF text (PyMuPDF/PyPDF2) with a Gradio UI
-- `translation.ipynb` — OpenAI-powered translation with a Gradio UI
-- `image_captioning_and_classification.ipynb` — ResNet50 image classification + OpenAI captioning with a Gradio UI
-- `llm_wandb.ipynb` — GPT-2 hyperparameter sweep logged to Weights & Biases
+- `summary_generator.ipynb` - BART summarization of PDF text (PyMuPDF/PyPDF2) with a Gradio UI
+- `translation.ipynb` - OpenAI-powered translation with a Gradio UI
+- `image_captioning_and_classification.ipynb` - ResNet50 image classification + OpenAI captioning with a Gradio UI
+- `llm_wandb.ipynb` - GPT-2 hyperparameter sweep logged to Weights & Biases
 
 ## Attribution and disclaimer
 
-Maintained by Ivan Wang. `generative-models/gan_intro.ipynb` is adapted from Jeff Heaton's public deep-learning notebook, as credited inside the notebook. Several of the remaining notebooks follow widely taught LangChain, Streamlit/Gradio, and PyTorch tutorial patterns; the implementations here are mine. Shared for portfolio purposes — all rights reserved.
+Maintained by Ivan Wang. `generative-models/gan_intro.ipynb` is adapted from Jeff Heaton's public deep-learning notebook, as credited inside the notebook. Several of the remaining notebooks follow widely taught LangChain, Streamlit/Gradio, and PyTorch tutorial patterns; the implementations here are mine. Shared for portfolio purposes - all rights reserved.
