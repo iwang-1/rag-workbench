@@ -27,15 +27,11 @@ def generate_text(prompt):
 def main():
     st.title("LLM Webapp using Streamlit")
 
-    # Get user input
     user_input = st.text_area("Enter a prompt for LLM")
 
-    # Button to trigger LLM
     if st.button("Generate LLM output"):
-        # Call OpenAI's language model
         generated_text = generate_text(user_input)
 
-        # Display generated output
         st.markdown("Generate Text: ")
         st.write(generated_text)
 

@@ -141,7 +141,6 @@ message_input = st.text_input("Type your message here", key="message_input")
 
 # Button to send messages
 if st.button("Send"):
-    # Append the new message to the placeholder
     messages_placeholder.text(f"{username}: {message_input}")
 
 # Function to simulate real-time updates
